@@ -2,6 +2,10 @@ import ProjectDescription
 import ProjectDescriptionHelpers
 
 let appTargetSettings: Settings = .settings(
+    base: [
+        "MARKETING_VERSION": "1.0.0",
+        "CURRENT_PROJECT_VERSION": "3"
+    ],
     configurations: [
         .debug(
             name: .debug,
@@ -92,6 +96,8 @@ let project = Project(
             infoPlist: .extendingDefault(
                 with: [
                     "CFBundleDisplayName": "$(APP_DISPLAY_NAME)",
+                    "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+                    "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
                     "UILaunchStoryboardName": "LaunchScreen",
                     "UIApplicationSceneManifest": [
                         "UIApplicationSupportsMultipleScenes": false,
