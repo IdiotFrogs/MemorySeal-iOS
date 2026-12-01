@@ -35,6 +35,10 @@ public enum UITestStubResponse {
             return collaborators
         }
 
+        if path.hasSuffix("/status") {
+            return json("\"BEFOREBURIED\"")
+        }
+
         return ticketDetail(capsuleId: capsuleId)
     }
 }

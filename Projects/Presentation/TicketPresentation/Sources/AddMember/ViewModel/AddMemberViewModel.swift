@@ -58,6 +58,7 @@ public final class AddMemberViewModel {
         let memberList: PublishRelay<[CollaboratorEntity]>
         let memberCount: BehaviorRelay<Int>
         let isCurrentUserHost: BehaviorRelay<Bool>
+        let isInviteAreaHidden: BehaviorRelay<Bool>
         let inviteCode: PublishRelay<String>
         let inviteShare: PublishRelay<InviteShareContent>
         let errorToast: PublishRelay<String>
@@ -69,6 +70,7 @@ public final class AddMemberViewModel {
         let memberList: PublishRelay<[CollaboratorEntity]> = .init()
         let memberCount: BehaviorRelay<Int> = .init(value: 0)
         let isCurrentUserHost: BehaviorRelay<Bool> = .init(value: false)
+        let isInviteAreaHidden: BehaviorRelay<Bool> = .init(value: true)
         let inviteCode: PublishRelay<String> = .init()
         let inviteShare: PublishRelay<InviteShareContent> = .init()
         let errorToast: PublishRelay<String> = .init()
@@ -159,8 +161,23 @@ public final class AddMemberViewModel {
 
         input.rxViewDidLoad
             .withUnretained(self)
-            .subscribe(onNext: { (_, _) in
+            .subscribe(onNext: { (self, _) in
                 loadMembers(true)
+                Task { [weak self] in
+                    guard let self else { return }
+                    do {
+                        let status = try await self.addMemberUseCase.fetchTimeCapsuleStatus(
+                            capsuleId: self.capsuleId
+                        )
+                        await MainActor.run {
+                            isInviteAreaHidden.accept(status != .beforeBuried)
+                        }
+                    } catch {
+                        await MainActor.run {
+                            isInviteAreaHidden.accept(false)
+                        }
+                    }
+                }
             })
             .disposed(by: disposeBag)
 
@@ -323,6 +340,7 @@ public final class AddMemberViewModel {
             memberList: memberList,
             memberCount: memberCount,
             isCurrentUserHost: isCurrentUserHost,
+            isInviteAreaHidden: isInviteAreaHidden,
             inviteCode: inviteCode,
             inviteShare: inviteShare,
             errorToast: errorToast,

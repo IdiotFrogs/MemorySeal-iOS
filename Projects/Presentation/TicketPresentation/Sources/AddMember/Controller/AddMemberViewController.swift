@@ -165,6 +165,14 @@ extension AddMemberViewController {
             })
             .disposed(by: disposeBag)
 
+        output.isInviteAreaHidden
+            .distinctUntilChanged()
+            .withUnretained(self)
+            .subscribe(onNext: { (self, isHidden) in
+                self.updateInviteArea(isHidden: isHidden)
+            })
+            .disposed(by: disposeBag)
+
         output.memberCount
             .withUnretained(self)
             .subscribe(onNext: { (self, count) in
@@ -412,6 +420,7 @@ extension AddMemberViewController {
             $0.height.equalTo(56)
         }
 
+        pillStackView.isHidden = true
         pillStackView.snp.makeConstraints {
             $0.top.equalTo(navigationView.snp.bottom).offset(10)
             $0.leading.trailing.equalToSuperview().inset(20)
@@ -419,7 +428,7 @@ extension AddMemberViewController {
         }
 
         searchContainerView.snp.makeConstraints {
-            $0.top.equalTo(pillStackView.snp.bottom).offset(20)
+            $0.top.equalTo(navigationView.snp.bottom).offset(10)
             $0.leading.trailing.equalToSuperview().inset(20)
             $0.height.equalTo(48)
         }
@@ -449,6 +458,19 @@ extension AddMemberViewController {
             $0.top.equalTo(memberSectionStackView.snp.bottom).offset(16)
             $0.leading.trailing.equalToSuperview().inset(20)
             $0.bottom.equalToSuperview()
+        }
+    }
+
+    private func updateInviteArea(isHidden: Bool) {
+        pillStackView.isHidden = isHidden
+        searchContainerView.snp.remakeConstraints {
+            if isHidden {
+                $0.top.equalTo(navigationView.snp.bottom).offset(10)
+            } else {
+                $0.top.equalTo(pillStackView.snp.bottom).offset(20)
+            }
+            $0.leading.trailing.equalToSuperview().inset(20)
+            $0.height.equalTo(48)
         }
     }
 }
