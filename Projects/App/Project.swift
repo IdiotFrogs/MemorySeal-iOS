@@ -2,6 +2,10 @@ import ProjectDescription
 import ProjectDescriptionHelpers
 
 let appTargetSettings: Settings = .settings(
+    base: [
+        "MARKETING_VERSION": "1.0.0",
+        "CURRENT_PROJECT_VERSION": "3"
+    ],
     configurations: [
         .debug(
             name: .debug,
@@ -101,6 +105,8 @@ let project = Project(
                     "UISupportedInterfaceOrientations": [
                         "UIInterfaceOrientationPortrait"
                     ],
+                    "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+                    "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
                     "UILaunchStoryboardName": "LaunchScreen",
                     "UIApplicationSceneManifest": [
                         "UIApplicationSupportsMultipleScenes": false,
