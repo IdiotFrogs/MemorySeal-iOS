@@ -13,6 +13,7 @@ let appTargetSettings: Settings = .settings(
                 "PRODUCT_BUNDLE_IDENTIFIER": "io.tuist.MemorySeal.dev",
                 "APP_DISPLAY_NAME": "MemorySeal Dev",
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon-Dev",
+                "APS_ENVIRONMENT": "development",
                 "BASE_URL": .string(Secrets.Dev.baseURL),
                 "ATS_EXCEPTION_DOMAIN": .string(Secrets.Dev.serverHost),
                 "GOOGLE_CLIENT_ID": .string(Secrets.Dev.googleClientID),
@@ -25,6 +26,7 @@ let appTargetSettings: Settings = .settings(
                 "PRODUCT_BUNDLE_IDENTIFIER": "io.tuist.MemorySeal",
                 "APP_DISPLAY_NAME": "MemorySeal",
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+                "APS_ENVIRONMENT": "production",
                 "BASE_URL": .string(Secrets.Prod.baseURL),
                 "GOOGLE_CLIENT_ID": .string(Secrets.Prod.googleClientID),
                 "GOOGLE_REVERSED_CLIENT_ID": .string(Secrets.Prod.googleReversedClientID)
@@ -96,6 +98,13 @@ let project = Project(
             infoPlist: .extendingDefault(
                 with: [
                     "CFBundleDisplayName": "$(APP_DISPLAY_NAME)",
+                    "ITSAppUsesNonExemptEncryption": false,
+                    "UIRequiredDeviceCapabilities": [
+                        "arm64"
+                    ],
+                    "UISupportedInterfaceOrientations": [
+                        "UIInterfaceOrientationPortrait"
+                    ],
                     "CFBundleShortVersionString": "$(MARKETING_VERSION)",
                     "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
                     "UILaunchStoryboardName": "LaunchScreen",
