@@ -1,11 +1,14 @@
 import Foundation
 
+import BaseDomain
+
 public protocol AddMemberUseCase {
     func inviteToTimeCapsule(capsuleId: Int) async throws -> String
     func fetchCollaborators(capsuleId: Int, page: Int, size: Int) async throws -> CollaboratorPageEntity
     func searchCollaborators(capsuleId: Int, nickname: String, page: Int, size: Int) async throws -> CollaboratorPageEntity
     func delegateHost(capsuleId: Int, targetUserId: Int) async throws
     func kickContributor(capsuleId: Int, targetUserId: Int) async throws
+    func fetchTimeCapsuleStatus(capsuleId: Int) async throws -> TimeCapsuleStatus
 }
 
 public final class DefaultAddMemberUseCase: AddMemberUseCase {
@@ -51,5 +54,9 @@ public final class DefaultAddMemberUseCase: AddMemberUseCase {
 
     public func kickContributor(capsuleId: Int, targetUserId: Int) async throws {
         try await addMemberRepository.kickContributor(capsuleId: capsuleId, targetUserId: targetUserId)
+    }
+
+    public func fetchTimeCapsuleStatus(capsuleId: Int) async throws -> TimeCapsuleStatus {
+        return try await addMemberRepository.fetchTimeCapsuleStatus(capsuleId: capsuleId)
     }
 }

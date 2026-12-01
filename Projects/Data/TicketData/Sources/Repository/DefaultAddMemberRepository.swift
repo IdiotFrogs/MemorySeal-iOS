@@ -1,6 +1,7 @@
 import Foundation
 
 import BaseData
+import BaseDomain
 import TicketDomain
 
 public final class DefaultAddMemberRepository: AddMemberRepository {
@@ -66,5 +67,27 @@ public final class DefaultAddMemberRepository: AddMemberRepository {
     public func kickContributor(capsuleId: Int, targetUserId: Int) async throws {
         let result = await provider.request(.kickContributor(capsuleId: capsuleId, targetUserId: targetUserId))
         try ResultHandler.handleResult(result: result, errorType: AddMemberError.self)
+    }
+
+    public func fetchTimeCapsuleStatus(capsuleId: Int) async throws -> TimeCapsuleStatus {
+        let result = await provider.request(.fetchTimeCapsuleStatus(capsuleId: capsuleId))
+        try ResultHandler.handleResult(result: result, errorType: AddMemberError.self)
+
+        guard case .success(let response) = result,
+              let status = TimeCapsuleStatus(responseData: response.data) else {
+            throw AddMemberError.defaultError
+        }
+        return status
+    }
+}
+
+private extension TimeCapsuleStatus {
+    init?(responseData: Data) {
+        if let decoded = try? JSONDecoder().decode(String.self, from: responseData) {
+            self.init(rawValue: decoded)
+            return
+        }
+        guard let raw = String(data: responseData, encoding: .utf8) else { return nil }
+        self.init(rawValue: raw.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 }

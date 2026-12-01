@@ -9,6 +9,7 @@ public enum AddMemberTargetType {
     case searchCollaborators(capsuleId: Int, nickname: String, page: Int, size: Int)
     case delegateHost(capsuleId: Int, targetUserId: Int)
     case kickContributor(capsuleId: Int, targetUserId: Int)
+    case fetchTimeCapsuleStatus(capsuleId: Int)
 }
 
 extension AddMemberTargetType: BaseTargetType {
@@ -24,6 +25,8 @@ extension AddMemberTargetType: BaseTargetType {
             return "/time-capsules/\(capsuleId)/delegation/\(targetUserId)"
         case .kickContributor(let capsuleId, let targetUserId):
             return "/time-capsules/\(capsuleId)/contributors/\(targetUserId)"
+        case .fetchTimeCapsuleStatus(let capsuleId):
+            return "/time-capsules/\(capsuleId)/status"
         }
     }
 
@@ -31,7 +34,7 @@ extension AddMemberTargetType: BaseTargetType {
         switch self {
         case .inviteToTimeCapsule:
             return .post
-        case .fetchCollaborators, .searchCollaborators:
+        case .fetchCollaborators, .searchCollaborators, .fetchTimeCapsuleStatus:
             return .get
         case .delegateHost:
             return .put
@@ -52,7 +55,7 @@ extension AddMemberTargetType: BaseTargetType {
                 parameters: ["nickname": nickname, "page": page, "size": size],
                 encoding: URLEncoding.queryString
             )
-        case .inviteToTimeCapsule, .delegateHost, .kickContributor:
+        case .inviteToTimeCapsule, .delegateHost, .kickContributor, .fetchTimeCapsuleStatus:
             return .requestPlain
         }
     }
@@ -63,7 +66,7 @@ extension AddMemberTargetType: BaseTargetType {
 
     public var isNeededAccessToken: Bool {
         switch self {
-        case .inviteToTimeCapsule, .fetchCollaborators, .searchCollaborators, .delegateHost, .kickContributor:
+        case .inviteToTimeCapsule, .fetchCollaborators, .searchCollaborators, .delegateHost, .kickContributor, .fetchTimeCapsuleStatus:
             return true
         }
     }
