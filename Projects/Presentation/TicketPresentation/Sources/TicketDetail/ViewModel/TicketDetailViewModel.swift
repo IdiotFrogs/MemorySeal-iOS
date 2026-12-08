@@ -47,6 +47,8 @@ public final class TicketDetailViewModel {
 
     public let action: Action
 
+    private static let buriedCapsuleWriteBlockedMessage = "이미 묻은 타임캡슐에는 추억을 남길 수 없어요."
+
     private let capsuleId: Int
     private let ticketDetailUseCase: TicketDetailUseCase
     private let addMemberUseCase: AddMemberUseCase
@@ -145,8 +147,14 @@ public final class TicketDetailViewModel {
             .disposed(by: disposeBag)
 
         input.didTapSeeMessagesButton
+            .withLatestFrom(ticketDetail.asObservable())
+            .compactMap { $0 }
             .withUnretained(self)
-            .subscribe(onNext: { (self, _) in
+            .subscribe(onNext: { (self, detail) in
+                guard detail.timeCapsuleStatus != .buried else {
+                    self.errorToast.accept(Self.buriedCapsuleWriteBlockedMessage)
+                    return
+                }
                 self.action.moveToMyTicketMessages()
             })
             .disposed(by: disposeBag)
