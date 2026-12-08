@@ -186,8 +186,12 @@ extension ProfileViewController {
                 guard let user else { return }
                 self.nickNameLabel.text = user.nickname
 
+                let defaultImage = DesignSystemAsset.ImageAssets.userDefaultProfileImage.image
                 if let url = URL(string: user.profileImageUrl) {
-                    self.userProfileImageView.kf.setImage(with: url)
+                    self.userProfileImageView.kf.setImage(with: url, placeholder: defaultImage)
+                } else {
+                    self.userProfileImageView.kf.cancelDownloadTask()
+                    self.userProfileImageView.image = defaultImage
                 }
             })
             .disposed(by: disposeBag)
