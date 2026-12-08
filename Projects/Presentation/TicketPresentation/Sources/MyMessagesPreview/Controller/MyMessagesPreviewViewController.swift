@@ -114,7 +114,7 @@ public final class MyMessagesPreviewViewController: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.navigationBar.isHidden = true
 
         setInitialValues()
         addSubviews()

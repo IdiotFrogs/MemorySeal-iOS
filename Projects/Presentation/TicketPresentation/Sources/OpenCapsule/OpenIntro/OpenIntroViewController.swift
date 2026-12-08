@@ -94,7 +94,7 @@ public final class OpenIntroViewController: UIViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.navigationBar.isHidden = true
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
         setInitialValues()
         addSubviews()

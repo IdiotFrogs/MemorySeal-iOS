@@ -135,7 +135,7 @@ public final class WateringViewController: UIViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.navigationBar.isHidden = true
         setInitialValues()
         addSubviews()
         setLayout()
