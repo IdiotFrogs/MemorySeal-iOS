@@ -69,6 +69,7 @@ final public class MemorySealCalendarView: UIView {
             forCellWithReuseIdentifier: MemorySealCalendarCollectionViewCell.reuseIdentifier
         )
         collectionView.isScrollEnabled = false
+        collectionView.backgroundColor = .clear
         return collectionView
     }()
     
