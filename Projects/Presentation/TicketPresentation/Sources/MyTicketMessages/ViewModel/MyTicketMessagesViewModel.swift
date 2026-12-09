@@ -237,8 +237,8 @@ public final class MyTicketMessagesViewModel {
 
 extension MyTicketMessagesViewModel {
     private static func serverErrorMessage(for error: Error) -> String? {
-        guard let contentError = error as? CapsuleContentError else { return nil }
-        return contentError.errorDescription
+        guard error is any DomainError, let localizedError = error as? LocalizedError else { return nil }
+        return localizedError.errorDescription
     }
 
     private static func message(for error: Error, fallback: String) -> String {
