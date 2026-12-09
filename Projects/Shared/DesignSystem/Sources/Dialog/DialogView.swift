@@ -119,20 +119,10 @@ public final class DialogView: UIView {
         super.init(frame: .zero)
         applyConfirmStyle(confirmStyle)
 
+        titleLabel.text = title
         if cancelTitle == nil {
-            let paragraphStyle = NSMutableParagraphStyle()
-            paragraphStyle.lineHeightMultiple = 1.5
-            paragraphStyle.alignment = .center
-            titleLabel.attributedText = NSAttributedString(
-                string: title,
-                attributes: [
-                    .font: DesignSystemFontFamily.Pretendard.bold.font(size: 20),
-                    .foregroundColor: UIColor.black,
-                    .paragraphStyle: paragraphStyle
-                ]
-            )
-        } else {
-            titleLabel.text = title
+            titleLabel.textAlignment = .center
+            messageLabel.textAlignment = .center
         }
 
         if let message = message {

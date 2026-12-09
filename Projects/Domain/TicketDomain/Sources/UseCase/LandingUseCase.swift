@@ -38,12 +38,23 @@ public final class DefaultLandingUseCase: LandingUseCase {
             return .openCapsule(capsuleId: capsuleId)
 
         case .invite(let capsuleId):
-            if (try? await joinCapsuleUseCase.join(capsuleId: capsuleId)) != nil {
+            do {
+                _ = try await joinCapsuleUseCase.join(capsuleId: capsuleId)
+                return .ticketDetail(capsuleId: capsuleId)
+            } catch {
+                guard await isAccessible(capsuleId: capsuleId) else {
+                    return Self.unavailableResolution(for: error)
+                }
                 return .ticketDetail(capsuleId: capsuleId)
             }
-            guard await isAccessible(capsuleId: capsuleId) else { return .inviteUnavailable }
-            return .ticketDetail(capsuleId: capsuleId)
         }
+    }
+
+    private static func unavailableResolution(for error: Error) -> LandingResolution {
+        guard let joinError = error as? JoinCapsuleError, joinError == .alreadyBuried else {
+            return .inviteUnavailable
+        }
+        return .inviteAlreadyBuried
     }
 
     private func isAccessible(capsuleId: Int) async -> Bool {

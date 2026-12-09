@@ -61,7 +61,7 @@ extension OAuthButton {
     
     private func setView(_ oauthType: OAuthType) {
         oauthTitleLabel.text = oauthType.buttonStyle.title
-        oauthTitleLabel.tintColor = oauthType.buttonStyle.titleColor
+        oauthTitleLabel.textColor = oauthType.buttonStyle.titleColor
         oauthImageView.image = oauthType.buttonStyle.symbolImage
         backgroundColor = oauthType.buttonStyle.backgroundColor
         layer.cornerRadius = 24

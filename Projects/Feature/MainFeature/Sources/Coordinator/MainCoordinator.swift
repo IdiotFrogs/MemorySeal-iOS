@@ -121,7 +121,11 @@ public final class MainCoordinator {
     private func route(_ resolution: LandingResolution) {
         if case .none = resolution { return }
         if case .inviteUnavailable = resolution {
-            showInviteUnavailableToast()
+            showInviteErrorToast(message: "참여할 수 없는 티켓입니다.")
+            return
+        }
+        if case .inviteAlreadyBuried = resolution {
+            showInviteErrorToast(message: "이미 묻은 타임캡슐에는 참여할 수 없어요.")
             return
         }
 
@@ -134,12 +138,12 @@ public final class MainCoordinator {
             moveToOpenCapsuleCoordinator(capsuleId: capsuleId)
         case .ticketDetail(let capsuleId):
             moveToTicketCoordinator(capsuleId: capsuleId)
-        case .inviteUnavailable, .none:
+        case .inviteUnavailable, .inviteAlreadyBuried, .none:
             break
         }
     }
 
-    private func showInviteUnavailableToast() {
+    private func showInviteErrorToast(message: String) {
         var visibleViewController: UIViewController = navigationController
         while let presentedViewController = visibleViewController.presentedViewController {
             visibleViewController = presentedViewController
@@ -148,6 +152,6 @@ public final class MainCoordinator {
             ? navigationController.topViewController
             : visibleViewController
         guard let view = targetViewController?.view else { return }
-        ToastView.show(on: view, message: "참여할 수 없는 티켓입니다.", style: .error)
+        ToastView.show(on: view, message: message, style: .error)
     }
 }

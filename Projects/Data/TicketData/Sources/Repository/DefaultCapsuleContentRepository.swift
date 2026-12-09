@@ -56,7 +56,7 @@ public final class DefaultCapsuleContentRepository: CapsuleContentRepository {
         let responseDTO = try ResultHandler.handleResult(
             result: result,
             responseType: CreateCapsuleContentResponseDTO.self,
-            errorType: CapsuleContentError.self
+            errorType: CreateCapsuleContentError.self
         )
 
         return responseDTO.toDomain
@@ -68,7 +68,7 @@ public final class DefaultCapsuleContentRepository: CapsuleContentRepository {
         let responseDTO = try ResultHandler.handleResult(
             result: result,
             responseType: CreateCapsuleContentResponseDTO.self,
-            errorType: CapsuleContentError.self
+            errorType: CreateCapsuleContentError.self
         )
 
         return responseDTO.toDomain
@@ -80,7 +80,7 @@ public final class DefaultCapsuleContentRepository: CapsuleContentRepository {
         let responseDTO = try ResultHandler.handleResult(
             result: result,
             responseType: CreateCapsuleContentResponseDTO.self,
-            errorType: CapsuleContentError.self
+            errorType: UpdateCapsuleContentError.self
         )
 
         return responseDTO.toDomain
@@ -91,7 +91,7 @@ public final class DefaultCapsuleContentRepository: CapsuleContentRepository {
 
         try ResultHandler.handleResult(
             result: result,
-            errorType: CapsuleContentError.self
+            errorType: DeleteCapsuleContentError.self
         )
     }
 }

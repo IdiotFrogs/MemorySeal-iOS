@@ -124,7 +124,7 @@ public final class TicketDetailViewController: UIViewController {
         super.viewDidLoad()
         self.view.backgroundColor = .white
         self.view.accessibilityIdentifier = "TicketDetailView"
-        self.navigationController?.isNavigationBarHidden = true
+        self.navigationController?.navigationBar.isHidden = true
         self.setDelegate()
 
         self.addSubViews()

@@ -72,7 +72,7 @@ public final class OpenConfirmViewController: UIViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.navigationBar.isHidden = true
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
         setInitialValues()
         addSubviews()

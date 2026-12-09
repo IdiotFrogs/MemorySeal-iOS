@@ -76,7 +76,7 @@ public final class TermsOfServiceViewController: UIViewController {
 extension TermsOfServiceViewController {
     private func setInitialValues() {
         view.backgroundColor = .white
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.navigationBar.isHidden = true
         webView.navigationDelegate = self
         loadingIndicator.startAnimating()
     }

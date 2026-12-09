@@ -62,14 +62,6 @@ public final class EditProfileViewController: UIViewController {
         return imageView
     }()
 
-    private let photoPlaceholderImageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.image = DesignSystemAsset.ImageAssets.photoIcon.image.withRenderingMode(.alwaysTemplate)
-        imageView.tintColor = DesignSystemAsset.ColorAssests.grey3.color
-        imageView.contentMode = .scaleAspectFit
-        return imageView
-    }()
-
     private let editBadgeWavyView: WavyStrokeView = {
         let view = WavyStrokeView(
             fillColor: DesignSystemAsset.ColorAssests.grey5.color,
@@ -158,12 +150,12 @@ public final class EditProfileViewController: UIViewController {
 
     private func setInitialValues() {
         nicknameTextField.text = viewModel.nickname
-        if let url = URL(string: viewModel.profileImageUrl) {
-            userProfileImageView.kf.setImage(with: url)
-            photoPlaceholderImageView.isHidden = true
-        } else {
-            photoPlaceholderImageView.isHidden = false
+        let placeholderImage = DesignSystemAsset.ImageAssets.profilePhotoPlaceholderImage.image
+        guard let url = URL(string: viewModel.profileImageUrl) else {
+            userProfileImageView.image = placeholderImage
+            return
         }
+        userProfileImageView.kf.setImage(with: url, placeholder: placeholderImage)
     }
 
     private func setupWavyStroke() {
@@ -302,8 +294,8 @@ extension EditProfileViewController {
     }
 
     private func applyDefaultProfileImage() {
-        userProfileImageView.image = nil
-        photoPlaceholderImageView.isHidden = false
+        userProfileImageView.kf.cancelDownloadTask()
+        userProfileImageView.image = DesignSystemAsset.ImageAssets.profilePhotoPlaceholderImage.image
         selectedProfileImage.accept(nil)
         resetProfileImage.accept(true)
     }
@@ -328,7 +320,6 @@ extension EditProfileViewController {
 
         view.addSubview(profileContainerView)
         profileContainerView.addSubview(userProfileImageView)
-        userProfileImageView.addSubview(photoPlaceholderImageView)
         profileContainerView.addSubview(editBadgeWavyView)
         editBadgeWavyView.addSubview(editPencilImageView)
         profileContainerView.addSubview(editImageButton)
@@ -362,11 +353,6 @@ extension EditProfileViewController {
             $0.top.equalToSuperview().offset(4)
             $0.centerX.equalToSuperview()
             $0.width.height.equalTo(120)
-        }
-
-        photoPlaceholderImageView.snp.makeConstraints {
-            $0.center.equalToSuperview()
-            $0.width.height.equalTo(44)
         }
 
         editBadgeWavyView.snp.makeConstraints {
@@ -435,7 +421,6 @@ extension EditProfileViewController: PHPickerViewControllerDelegate {
                     return
                 }
                 self.userProfileImageView.image = croppedImage
-                self.photoPlaceholderImageView.isHidden = true
                 self.selectedProfileImage.accept(imageData)
                 self.resetProfileImage.accept(false)
             }

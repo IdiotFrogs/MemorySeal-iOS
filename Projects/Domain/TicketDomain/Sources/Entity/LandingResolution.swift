@@ -5,5 +5,6 @@ public enum LandingResolution {
     case openCapsule(capsuleId: Int)
     case ticketDetail(capsuleId: Int)
     case inviteUnavailable
+    case inviteAlreadyBuried
     case none
 }

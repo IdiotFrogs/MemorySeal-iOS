@@ -244,8 +244,13 @@ extension HomeContainerViewController {
 
         output.profileImageUrl
             .drive(with: self) { (self, urlString) in
-                guard let urlString, let url = URL(string: urlString) else { return }
-                self.userProfileButton.kf.setImage(with: url, for: .normal)
+                let defaultImage = DesignSystemAsset.ImageAssets.userDefaultProfileImage.image
+                guard let urlString, let url = URL(string: urlString) else {
+                    self.userProfileButton.kf.cancelImageDownloadTask()
+                    self.userProfileButton.setImage(defaultImage, for: .normal)
+                    return
+                }
+                self.userProfileButton.kf.setImage(with: url, for: .normal, placeholder: defaultImage)
             }
             .disposed(by: disposeBag)
     }
