@@ -124,7 +124,11 @@ public final class MyTicketMessagesViewModel {
                 }
             } catch {
                 await MainActor.run {
-                    self.textSaveFailure.accept(text)
+                    guard let message = Self.serverErrorMessage(for: error) else {
+                        self.textSaveFailure.accept(text)
+                        return
+                    }
+                    self.errorMessage.accept(message)
                 }
             }
         }
@@ -143,7 +147,7 @@ public final class MyTicketMessagesViewModel {
                 }
             } catch {
                 await MainActor.run {
-                    self.errorMessage.accept("사진 저장에 실패했습니다.")
+                    self.errorMessage.accept(Self.message(for: error, fallback: "사진 저장에 실패했습니다."))
                 }
             }
         }
@@ -164,7 +168,7 @@ public final class MyTicketMessagesViewModel {
                 }
             } catch {
                 await MainActor.run {
-                    self.errorMessage.accept("메시지 수정에 실패했습니다.")
+                    self.errorMessage.accept(Self.message(for: error, fallback: "메시지 수정에 실패했습니다."))
                 }
             }
         }
@@ -189,7 +193,7 @@ public final class MyTicketMessagesViewModel {
                 }
             } catch {
                 await MainActor.run {
-                    self.errorMessage.accept("메시지 삭제에 실패했습니다.")
+                    self.errorMessage.accept(Self.message(for: error, fallback: "메시지 삭제에 실패했습니다."))
                 }
             }
         }
@@ -222,9 +226,22 @@ public final class MyTicketMessagesViewModel {
                 }
             } catch {
                 await MainActor.run {
-                    self.errorMessage.accept("사진 삭제에 실패했습니다.")
+                    self.errorMessage.accept(Self.message(for: error, fallback: "사진 삭제에 실패했습니다."))
                 }
             }
         }
+    }
+}
+
+// MARK: - Error Message
+
+extension MyTicketMessagesViewModel {
+    private static func serverErrorMessage(for error: Error) -> String? {
+        guard let contentError = error as? CapsuleContentError else { return nil }
+        return contentError.errorDescription
+    }
+
+    private static func message(for error: Error, fallback: String) -> String {
+        return serverErrorMessage(for: error) ?? fallback
     }
 }
