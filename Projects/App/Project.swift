@@ -3,8 +3,8 @@ import ProjectDescriptionHelpers
 
 let appTargetSettings: Settings = .settings(
     base: [
-        "MARKETING_VERSION": "1.0.0",
-        "CURRENT_PROJECT_VERSION": "3"
+        "MARKETING_VERSION": "1.0.1",
+        "CURRENT_PROJECT_VERSION": "1"
     ],
     configurations: [
         .debug(
