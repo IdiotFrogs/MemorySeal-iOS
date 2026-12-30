@@ -62,7 +62,7 @@ public final class TicketDescriptionCollectionViewCell: UICollectionViewCell {
 
     private let openedBannerTitleLabel: UILabel = {
         let label = UILabel()
-        label.text = "티켓이 오픈되었어요!"
+        label.text = "캡슐이 오픈되었어요!"
         label.font = DesignSystemFontFamily.Pretendard.bold.font(size: 14)
         label.textColor = .white
         return label

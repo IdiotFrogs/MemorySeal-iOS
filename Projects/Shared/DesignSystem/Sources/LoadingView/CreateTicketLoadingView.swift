@@ -94,7 +94,7 @@ public final class CreateTicketLoadingView: UIView {
         paragraphStyle.lineHeightMultiple = Metric.lineHeightMultiple
 
         messageLabel.attributedText = NSAttributedString(
-            string: "티켓을 만드는중이에요\n잠시만 기다려주세요",
+            string: "캡슐을 만드는중이에요\n잠시만 기다려주세요",
             attributes: [
                 .paragraphStyle: paragraphStyle,
                 .font: DesignSystemFontFamily.Pretendard.bold.font(size: 20),

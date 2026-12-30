@@ -34,7 +34,7 @@ public final class MemoryMessagesViewController: UIViewController {
 
     private let navigationView: MemorySealNavigationView = {
         let view = MemorySealNavigationView()
-        view.setTitle("추억 메시지")
+        view.setTitle("편지")
         view.setTitleFont(MemoryMessageMetrics.titleFont)
         return view
     }()
@@ -69,7 +69,7 @@ public final class MemoryMessagesViewController: UIViewController {
 
     private let emptyStateLabel: UILabel = {
         let label = UILabel()
-        label.text = "아직 도착한 추억 메시지가 없어요"
+        label.text = "아직 도착한 편지가 없어요"
         label.font = DesignSystemFontFamily.Pretendard.regular.font(size: 16)
         label.textColor = DesignSystemAsset.ColorAssests.grey3.color
         label.textAlignment = .center
@@ -88,7 +88,7 @@ public final class MemoryMessagesViewController: UIViewController {
 
     private let errorLabel: UILabel = {
         let label = UILabel()
-        label.text = "추억 메시지를 불러오지 못했어요"
+        label.text = "편지를 불러오지 못했어요"
         label.font = DesignSystemFontFamily.Pretendard.regular.font(size: 16)
         label.textColor = DesignSystemAsset.ColorAssests.grey4.color
         label.textAlignment = .center

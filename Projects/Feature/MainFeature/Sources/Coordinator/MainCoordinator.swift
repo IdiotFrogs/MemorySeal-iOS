@@ -121,7 +121,7 @@ public final class MainCoordinator {
     private func route(_ resolution: LandingResolution) {
         if case .none = resolution { return }
         if case .inviteUnavailable = resolution {
-            showInviteErrorToast(message: "참여할 수 없는 티켓입니다.")
+            showInviteErrorToast(message: "참여할 수 없는 캡슐입니다.")
             return
         }
         if case .inviteAlreadyBuried = resolution {

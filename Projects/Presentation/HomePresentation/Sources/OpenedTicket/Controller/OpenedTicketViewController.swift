@@ -89,7 +89,7 @@ public final class OpenedTicketViewController: UIViewController {
         paragraphStyle.alignment = .center
         paragraphStyle.lineSpacing = Layout.emptyMessageLineSpacing
         label.attributedText = NSAttributedString(
-            string: "오픈된 티켓이 없습니다\n버튼을 눌러서 티켓을 추가해 보세요",
+            string: "오픈된 캡슐이 없습니다\n버튼을 눌러서 캡슐을 추가해 보세요",
             attributes: [.paragraphStyle: paragraphStyle]
         )
         return label

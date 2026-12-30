@@ -45,7 +45,7 @@ public final class WateringViewController: UIViewController {
         paragraphStyle.lineHeightMultiple = 1.2
         paragraphStyle.alignment = .center
         label.attributedText = NSAttributedString(
-            string: "티켓에 물을 주다보면\n메실 티켓이 자라나요!",
+            string: "타임캡슐에 물을 주다보면\n메실 나무가 자라나요!",
             attributes: [
                 .font: DesignSystemFontFamily.Pretendard.bold.font(size: 16),
                 .foregroundColor: UIColor.black,
@@ -62,7 +62,7 @@ public final class WateringViewController: UIViewController {
         paragraphStyle.lineHeightMultiple = 1.4
         paragraphStyle.alignment = .center
         label.attributedText = NSAttributedString(
-            string: "티켓은 누구나 매일\n물을 주기만해도돼요.",
+            string: "캡슐은 누구나 매일\n물을 주기만해도돼요.",
             attributes: [
                 .font: DesignSystemFontFamily.Pretendard.regular.font(size: 12),
                 .foregroundColor: DesignSystemAsset.ColorAssests.grey3.color,

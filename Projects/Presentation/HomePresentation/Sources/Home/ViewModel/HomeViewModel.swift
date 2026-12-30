@@ -17,8 +17,8 @@ public final class HomeViewModel {
     private let disposeBag: DisposeBag = DisposeBag()
 
     private enum Text {
-        static let timeTicketTitle: String = "타임 티켓"
-        static let upcomingTitle: String = "오픈 예정 티켓"
+        static let timeTicketTitle: String = "타임캡슐"
+        static let upcomingTitle: String = "묻은 타임캡슐"
     }
 
     private enum Constant {

@@ -84,7 +84,7 @@ public final class ManageTicketViewModel {
                         }
                     } catch {
                         await MainActor.run {
-                            errorToast.accept("티켓 삭제에 실패했습니다. 다시 시도해주세요.")
+                            errorToast.accept("캡슐 삭제에 실패했습니다. 다시 시도해주세요.")
                         }
                     }
                 }
@@ -106,7 +106,7 @@ public final class ManageTicketViewModel {
                         }
                     } catch {
                         await MainActor.run {
-                            errorToast.accept("티켓 나가기에 실패했습니다. 다시 시도해주세요.")
+                            errorToast.accept("타임캡슐 나가기에 실패했습니다. 다시 시도해주세요.")
                         }
                     }
                 }

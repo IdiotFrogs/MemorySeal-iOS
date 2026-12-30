@@ -46,7 +46,7 @@ public final class OpenIntroViewController: UIViewController {
         paragraphStyle.lineHeightMultiple = 1.3
         paragraphStyle.alignment = .center
         label.attributedText = NSAttributedString(
-            string: "티켓을 열어서\n추억을 확인해보세요!",
+            string: "캡슐을 열어서\n추억을 확인해보세요!",
             attributes: [
                 .font: DesignSystemFontFamily.Pretendard.bold.font(size: 24),
                 .foregroundColor: UIColor.black,

@@ -208,9 +208,9 @@ extension TicketDetailViewModel {
             } catch {
                 await MainActor.run {
                     if self.ticketDetail.value == nil {
-                        self.action.moveToBackWithError("티켓 정보를 불러올 수 없습니다")
+                        self.action.moveToBackWithError("캡슐 정보를 불러올 수 없습니다")
                     } else {
-                        self.errorToast.accept("티켓 정보를 불러올 수 없습니다")
+                        self.errorToast.accept("캡슐 정보를 불러올 수 없습니다")
                     }
                 }
             }

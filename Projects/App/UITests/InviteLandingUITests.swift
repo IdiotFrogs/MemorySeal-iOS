@@ -46,14 +46,14 @@ final class InviteLandingUITests: XCTestCase {
     func test_페이로드가_없으면_홈에_머무른다() {
         let app = launchApp(landingPayload: nil)
 
-        XCTAssertTrue(app.staticTexts["타임 티켓"].waitForExistence(timeout: Timeout.landing))
+        XCTAssertTrue(app.staticTexts["타임캡슐"].waitForExistence(timeout: Timeout.landing))
         XCTAssertFalse(app.otherElements[Identifier.ticketDetailView].exists)
     }
 
     func test_알_수_없는_액션이면_홈에_머무른다() {
         let app = launchApp(landingPayload: payload(action: "unknown", capsuleId: 77))
 
-        XCTAssertTrue(app.staticTexts["타임 티켓"].waitForExistence(timeout: Timeout.landing))
+        XCTAssertTrue(app.staticTexts["타임캡슐"].waitForExistence(timeout: Timeout.landing))
         XCTAssertFalse(app.otherElements[Identifier.ticketDetailView].exists)
     }
 }

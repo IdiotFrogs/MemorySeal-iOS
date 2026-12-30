@@ -49,7 +49,7 @@ public final class MyTicketMessagesViewController: TabmanViewController {
 
     private let navigationView: MemorySealNavigationView = {
         let view = MemorySealNavigationView()
-        view.setTitle("나의 추억 메시지")
+        view.setTitle("내가 담은 편지")
         view.setTitleFont(DesignSystemFontFamily.Pretendard.bold.font(size: 20))
         return view
     }()
