@@ -63,6 +63,7 @@ public final class TicketDetailViewModel {
     private let memberCount: BehaviorRelay<Int> = .init(value: 0)
     private let errorToast: PublishRelay<String> = .init()
     private let refreshRelay: PublishRelay<Void> = .init()
+    private let inviteShare: PublishRelay<InviteShareContent> = .init()
 
     public func refresh() {
         refreshRelay.accept(())
@@ -83,6 +84,7 @@ public final class TicketDetailViewModel {
     struct Input {
         let rxViewDidLoad: PublishRelay<Void>
         let didTapAddMemberButton: PublishRelay<Void>
+        let didTapInviteButton: PublishRelay<Void>
         let didTapManageButton: PublishRelay<Void>
         let didTapSeeMessagesButton: PublishRelay<Void>
         let didTapBuryTicketButton: PublishRelay<Void>
@@ -95,6 +97,7 @@ public final class TicketDetailViewModel {
         let collaborators: Driver<[CollaboratorEntity]>
         let memberCount: Driver<Int>
         let errorToast: Signal<String>
+        let inviteShare: Signal<InviteShareContent>
         let viewState: Driver<TicketDetailViewState>
     }
 
@@ -108,11 +111,18 @@ public final class TicketDetailViewModel {
             )
         }
 
-        var sections: [TicketDetailSection] = [.ticketImage, .ticketDescription]
-        if detail.userRole == .host || detail.timeCapsuleStatus == .buried {
+        if detail.timeCapsuleStatus == .buried {
+            return TicketDetailViewState(
+                sections: [.ticketImage, .ticketDescription, .buryTicket, .myMessages, .members],
+                isOpened: false
+            )
+        }
+
+        var sections: [TicketDetailSection] = [.ticketImage, .ticketDescription, .myMessages]
+        if detail.userRole == .host {
             sections.append(.buryTicket)
         }
-        sections.append(contentsOf: [.myMessages, .members])
+        sections.append(.members)
 
         return TicketDetailViewState(sections: sections, isOpened: false)
     }
@@ -134,6 +144,13 @@ public final class TicketDetailViewModel {
             .withUnretained(self)
             .subscribe(onNext: { (self, _) in
                 self.action.moveToAddMember()
+            })
+            .disposed(by: disposeBag)
+
+        input.didTapInviteButton
+            .withUnretained(self)
+            .subscribe(onNext: { (self, _) in
+                self.requestInviteShareContent()
             })
             .disposed(by: disposeBag)
 
@@ -185,6 +202,7 @@ public final class TicketDetailViewModel {
             collaborators: collaborators.asDriver(),
             memberCount: memberCount.asDriver(),
             errorToast: errorToast.asSignal(),
+            inviteShare: inviteShare.asSignal(),
             viewState: ticketDetail
                 .map(Self.makeViewState(from:))
                 .asDriver(onErrorJustReturn: .initial)
@@ -229,6 +247,28 @@ extension TicketDetailViewModel {
             } catch {
                 await MainActor.run {
                     self.errorToast.accept("멤버 목록을 불러올 수 없습니다")
+                }
+            }
+        }
+    }
+}
+
+extension TicketDetailViewModel {
+    private func requestInviteShareContent() {
+        let factory = InviteShareContentFactory(
+            capsuleId: capsuleId,
+            addMemberUseCase: addMemberUseCase,
+            ticketDetailUseCase: ticketDetailUseCase
+        )
+        Task { [weak self] in
+            do {
+                let content = try await factory.make()
+                await MainActor.run {
+                    self?.inviteShare.accept(content)
+                }
+            } catch {
+                await MainActor.run {
+                    self?.errorToast.accept((error as? InviteShareContentError ?? .fetchFailed).message)
                 }
             }
         }
