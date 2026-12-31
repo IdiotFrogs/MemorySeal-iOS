@@ -149,7 +149,7 @@ extension CreateTicketViewModel {
                 await minimumDisplay.value
                 await MainActor.run {
                     isLoading.accept(false)
-                    errorMessage.accept("티켓 생성에 실패했습니다. 다시 시도해주세요.")
+                    errorMessage.accept("캡슐 생성에 실패했습니다. 다시 시도해주세요.")
                 }
             }
         }

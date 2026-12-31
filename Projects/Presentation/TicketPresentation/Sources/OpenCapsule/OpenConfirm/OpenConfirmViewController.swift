@@ -48,7 +48,7 @@ public final class OpenConfirmViewController: UIViewController {
 
     private let confirmButton: UIButton = {
         let button = UIButton(type: .custom)
-        button.setTitle("추억 메시지 확인", for: .normal)
+        button.setTitle("편지 확인", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = DesignSystemFontFamily.Pretendard.bold.font(size: 16)
         button.backgroundColor = DesignSystemAsset.ColorAssests.primaryNormal.color

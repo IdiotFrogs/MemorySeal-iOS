@@ -38,7 +38,7 @@ public final class CreateTicketViewController: UIViewController {
 
     private let navigationView: MemorySealNavigationView = {
         let view = MemorySealNavigationView()
-        view.setTitle("타임 티켓 생성하기")
+        view.setTitle("타임캡슐 생성하기")
         return view
     }()
 

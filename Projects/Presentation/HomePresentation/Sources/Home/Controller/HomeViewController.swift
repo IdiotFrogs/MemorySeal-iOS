@@ -56,7 +56,7 @@ public final class HomeViewController: UIViewController {
     }
 
     private enum Text {
-        static let emptyMessage: String = "생성한 티켓이 없습니다\n버튼을 눌러서 티켓을 추가해 보세요"
+        static let emptyMessage: String = "생성한 캡슐이 없습니다\n버튼을 눌러서 캡슐을 추가해 보세요"
     }
 
     private let viewModel: HomeViewModel

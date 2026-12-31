@@ -23,7 +23,7 @@ public final class ManageTicketViewController: UIViewController {
     // MARK: - Navigation
     private let navigationView: MemorySealNavigationView = {
         let view = MemorySealNavigationView()
-        view.setTitle("티켓 관리")
+        view.setTitle("캡슐 관리")
         view.setTitleFont(DesignSystemFontFamily.Pretendard.bold.font(size: 20))
         return view
     }()
@@ -44,12 +44,12 @@ public final class ManageTicketViewController: UIViewController {
 
     private let exitTicketRow: ManageTicketMenuRowView = ManageTicketMenuRowView(
         iconName: "ManageTicketExitIcon",
-        title: "티켓 나가기"
+        title: "타임캡슐 나가기"
     )
 
     private let deleteTicketRow: ManageTicketMenuRowView = ManageTicketMenuRowView(
         iconName: "ManageTicketTrashIcon",
-        title: "티켓 삭제"
+        title: "캡슐 삭제"
     )
 
     public init(with viewModel: ManageTicketViewModel) {
@@ -106,7 +106,7 @@ extension ManageTicketViewController {
     private func showHostCannotLeaveDialog() {
         let dialog = DialogView.show(
             on: self.view,
-            title: "방장은 방장 권한을 위임 혹은\n티켓에 아무도 없을때 티켓을\n나가실 수 있어요.",
+            title: "방장은 방장 권한을 위임 혹은\n캡슐에 아무도 없을때 캡슐을\n나가실 수 있어요.",
             confirmTitle: "확인"
         )
 
@@ -141,7 +141,7 @@ extension ManageTicketViewController {
         let ticketName = viewModel.ticketName
         let dialog = DeleteConfirmDialogView.show(
             on: self.view,
-            message: "삭제를 위해 티켓 이름\"\(ticketName)\"을\n입력해주세요.",
+            message: "삭제를 위해 캡슐 이름\"\(ticketName)\"을\n입력해주세요.",
             placeholder: ticketName,
             confirmText: ticketName,
             cancelTitle: "취소",

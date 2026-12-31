@@ -31,7 +31,7 @@ public final class BuryTicketViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "티켓 오픈일 설정"
+        label.text = "캡슐 오픈일 설정"
         label.font = DesignSystemFontFamily.Pretendard.bold.font(size: 20)
         label.textColor = .black
         label.numberOfLines = 0
@@ -40,7 +40,7 @@ public final class BuryTicketViewController: UIViewController {
 
     private let descriptionLabel: UILabel = {
         let label = UILabel()
-        let text = "한번 묻은 티켓은 오픈일까지 다시 오픈,\n수정 할 수 없습니다."
+        let text = "한번 묻은 캡슐은 오픈일까지 다시 오픈,\n수정 할 수 없습니다."
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineHeightMultiple = 1.5
         label.attributedText = NSAttributedString(

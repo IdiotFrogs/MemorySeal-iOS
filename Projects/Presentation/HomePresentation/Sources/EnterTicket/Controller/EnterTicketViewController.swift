@@ -26,7 +26,7 @@ public final class EnterTicketViewController: UIViewController {
     
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "참여코드를 입력해 타임 티켓에 합류해 보세요!"
+        label.text = "참여코드를 입력해 타임캡슐에 합류해 보세요!"
         label.font = DesignSystemFontFamily.Pretendard.bold.font(size: 16)
         label.textColor = .black
         label.textAlignment = .center

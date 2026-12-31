@@ -20,7 +20,7 @@ public final class ProfileViewController: UIViewController {
     private enum Text {
         static let withdrawalTitle: String = "회원탈퇴"
         static let withdrawalMessage: String = "메실 회원을 탈퇴를 위해 “회원탈퇴”를 입력해주세요."
-        static let withdrawalCaption: String = "티켓에 저장된 내용은 삭제되지 않습니다."
+        static let withdrawalCaption: String = "캡슐에 저장된 내용은 삭제되지 않습니다."
         static let withdrawalConfirmText: String = "회원탈퇴"
         static let withdrawal: String = "탈퇴"
         static let cancel: String = "취소"

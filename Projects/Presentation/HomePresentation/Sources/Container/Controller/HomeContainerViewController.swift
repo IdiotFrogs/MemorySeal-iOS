@@ -23,7 +23,7 @@ enum HomeContainerTab: Int, CaseIterable {
         case .home:
             return "홈"
         case .opened:
-            return "오픈된 티켓"
+            return "열어 본 캡슐"
         }
     }
 
@@ -119,7 +119,7 @@ public final class HomeContainerViewController: UIViewController {
             bottom: -8.0,
             right: -8.0
         ))
-        button.setTitle("새 티켓 생성하기", for: .normal)
+        button.setTitle("타임캡슐 생성하기", for: .normal)
         button.setTitleColor(.black, for: .normal)
         button.setFont(DesignSystemFontFamily.Pretendard.bold.font(size: 16))
         button.setTextAlignment(.left)

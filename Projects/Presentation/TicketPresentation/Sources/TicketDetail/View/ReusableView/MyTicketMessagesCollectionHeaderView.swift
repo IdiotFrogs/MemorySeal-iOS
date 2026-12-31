@@ -23,7 +23,7 @@ final class MyTicketMessagesCollectionHeaderView: UICollectionReusableView {
             case .member:
                 return "맴버"
             case .message:
-                return "나의 추억 메시지"
+                return "내가 담은 편지"
             }
         }
     }

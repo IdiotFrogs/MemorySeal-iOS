@@ -23,7 +23,7 @@ final class BuryTicketCollectionViewCell: UICollectionViewCell {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "티켓 묻기"
+        label.text = "캡슐 묻기"
         label.textColor = DesignSystemAsset.ColorAssests.grey5.color
         label.font = DesignSystemFontFamily.Pretendard.bold.font(size: 14)
         return label
@@ -31,7 +31,7 @@ final class BuryTicketCollectionViewCell: UICollectionViewCell {
 
     let buryButton: UIButton = {
         let button = UIButton()
-        button.setTitle("티켓 묻기", for: .normal)
+        button.setTitle("캡슐 묻기", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = DesignSystemFontFamily.Pretendard.bold.font(size: 14)
         button.backgroundColor = DesignSystemAsset.ColorAssests.grey5.color
