@@ -23,7 +23,7 @@ final class TutorialPageCell: UICollectionViewCell {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.numberOfLines = 1
+        label.numberOfLines = 2
         label.textAlignment = .center
         label.adjustsFontSizeToFitWidth = true
         label.minimumScaleFactor = 0.7
@@ -113,8 +113,10 @@ extension TutorialPageCell {
     private func setLayout() {
         textContainerView.snp.makeConstraints {
             $0.leading.trailing.equalToSuperview().inset(TutorialMetrics.horizontalInset)
-            $0.bottom.equalToSuperview()
-            $0.height.equalTo(TutorialMetrics.textBlockHeight)
+            $0.top.equalTo(contentView.snp.bottom).offset(
+                -(TutorialMetrics.textBlockHeight + TutorialMetrics.titleExtraLineHeight)
+            )
+            $0.bottom.lessThanOrEqualToSuperview()
         }
         titleLabel.snp.makeConstraints {
             $0.top.leading.trailing.equalToSuperview()

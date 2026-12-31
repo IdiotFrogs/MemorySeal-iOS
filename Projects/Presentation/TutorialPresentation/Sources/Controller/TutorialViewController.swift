@@ -145,13 +145,16 @@ extension TutorialViewController {
         collectionView.snp.makeConstraints {
             $0.top.equalTo(view.safeAreaLayoutGuide).offset(TutorialMetrics.contentTopOffset)
             $0.leading.trailing.equalToSuperview()
-            $0.bottom.equalTo(nextButton.snp.top).offset(-TutorialMetrics.bodyToButtonSpacing)
+            $0.bottom.equalTo(nextButton.snp.top).offset(
+                -(TutorialMetrics.bodyToButtonSpacing - TutorialMetrics.titleExtraLineHeight)
+            )
         }
         pageIndicatorView.snp.makeConstraints {
             $0.centerX.equalToSuperview()
             $0.height.equalTo(TutorialMetrics.indicatorDotSize)
             $0.bottom.equalTo(collectionView.snp.bottom).offset(
-                -(TutorialMetrics.textBlockHeight + TutorialMetrics.indicatorBottomSpacing)
+                -(TutorialMetrics.textBlockHeight + TutorialMetrics.titleExtraLineHeight
+                  + TutorialMetrics.indicatorBottomSpacing)
             )
         }
     }

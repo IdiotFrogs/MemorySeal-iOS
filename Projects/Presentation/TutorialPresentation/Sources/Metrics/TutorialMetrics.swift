@@ -18,6 +18,7 @@ enum TutorialMetrics {
     static let skipTopOffset: CGFloat = 17
     static let contentTopOffset: CGFloat = 72
     static let textBlockHeight: CGFloat = 91
+    static let titleExtraLineHeight: CGFloat = titleLineHeight
     static let illustrationBottomSpacing: CGFloat = 70
     static let indicatorBottomSpacing: CGFloat = 32
     static let titleToBodySpacing: CGFloat = 12

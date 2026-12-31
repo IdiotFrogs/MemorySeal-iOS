@@ -36,15 +36,15 @@ extension TutorialPage {
         ),
         TutorialPage(
             illustration: DesignSystemAsset.ImageAssets.tutorialIllust03.image,
-            title: "편지를 담아요",
-            body: "글, 사진, 음성으로 지금의 마음을 남겨요.\n캡슐이 열리는 날 모두 함께 볼 수 있어요.",
+            title: "편지를 다양하게 담아요",
+            body: "글, 사진, 음성으로 지금의 마음을 남겨요.\n타임캡슐이 열리는 날 모두 함께 볼 수 있어요.",
             buttonTitle: "다음",
             isSkippable: true
         ),
         TutorialPage(
             illustration: DesignSystemAsset.ImageAssets.tutorialIllust04.image,
-            title: "오픈일을 정하고 묻어요",
-            body: "캡슐을 열 날짜를 정하고 묻으면\n그날까지 추억이 천천히 익어가요.",
+            title: "함께 열어 볼 날짜를\n정하고 묻어요",
+            body: "타임캡슐을 열 날짜를 정하고 묻으면\n그날까지 추억이 천천히 익어가요.",
             buttonTitle: "다음",
             isSkippable: true
         ),
