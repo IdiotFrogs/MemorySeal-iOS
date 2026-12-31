@@ -23,7 +23,7 @@ enum HomeContainerTab: Int, CaseIterable {
         case .home:
             return "홈"
         case .opened:
-            return "오픈된 캡슐"
+            return "열어 본 캡슐"
         }
     }
 
