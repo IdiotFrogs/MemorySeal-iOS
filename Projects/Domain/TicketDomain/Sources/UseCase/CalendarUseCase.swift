@@ -38,6 +38,7 @@ public final class DefaultCalendarUseCase: CalendarUseCase {
         let weekdayOfFirstDay = calendar.component(.weekday, from: startOfMonth)
         let prefixEmptyCount = (weekdayOfFirstDay - calendar.firstWeekday + 7) % 7
         
+        let today = calendar.startOfDay(for: Date().kstNow)
         var dates: [CalendarDateEntity] = []
         
         for i in stride(from: prefixEmptyCount, to: 0, by: -1) {
@@ -56,8 +57,15 @@ public final class DefaultCalendarUseCase: CalendarUseCase {
                 value: day,
                 to: startOfMonth
             ) {
-                let isToday = calendar.isDate(Date().kstNow, inSameDayAs: date)
-                dates.append(CalendarDateEntity(date: date, isInCurrentMonth: true, isToday: isToday))
+                let isToday = calendar.isDate(today, inSameDayAs: date)
+                dates.append(
+                    CalendarDateEntity(
+                        date: date,
+                        isInCurrentMonth: true,
+                        isToday: isToday,
+                        isPast: date < today
+                    )
+                )
             }
         }
         

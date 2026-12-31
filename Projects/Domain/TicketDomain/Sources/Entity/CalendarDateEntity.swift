@@ -12,14 +12,17 @@ public struct CalendarDateEntity {
     public let date: Date
     public let isInCurrentMonth: Bool
     public let isToday: Bool
+    public let isPast: Bool
     
     init(
         date: Date,
         isInCurrentMonth: Bool,
-        isToday: Bool = false
+        isToday: Bool = false,
+        isPast: Bool = false
     ) {
         self.date = date
         self.isInCurrentMonth = isInCurrentMonth
         self.isToday = isToday
+        self.isPast = isPast
     }
 }
