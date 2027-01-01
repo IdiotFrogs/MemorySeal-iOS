@@ -59,6 +59,7 @@ public final class MemorySealCalendarCollectionViewCell: UICollectionViewCell {
 
     private var isInCurrentMonth: Bool = true
     private var isTodayDate: Bool = false
+    private var isPastDate: Bool = false
 
     public override init(frame: CGRect) {
         super.init(frame: frame)
@@ -81,6 +82,7 @@ public final class MemorySealCalendarCollectionViewCell: UICollectionViewCell {
         self.sealLabel.isHidden = true
         self.isInCurrentMonth = true
         self.isTodayDate = false
+        self.isPastDate = false
         self.isUserInteractionEnabled = true
     }
 
@@ -91,11 +93,12 @@ public final class MemorySealCalendarCollectionViewCell: UICollectionViewCell {
         }
     }
 
-    public func configure(dateText: String, isCurrentMonth: Bool, isToday: Bool) {
+    public func configure(dateText: String, isCurrentMonth: Bool, isToday: Bool, isPast: Bool = false) {
         dateLabel.text = dateText
         self.isInCurrentMonth = isCurrentMonth
         self.isTodayDate = isToday
-        self.isUserInteractionEnabled = isCurrentMonth
+        self.isPastDate = isPast
+        self.isUserInteractionEnabled = isCurrentMonth && isPast == false
         updateAppearance()
     }
 }
@@ -126,7 +129,7 @@ extension MemorySealCalendarCollectionViewCell {
         } else if isTodayDate {
             dateLabel.textColor = MemorySealCalendarCollectionViewCell.sealGreen
             sealLabel.isHidden = false
-        } else if isInCurrentMonth == false {
+        } else if isInCurrentMonth == false || isPastDate {
             dateLabel.textColor = DesignSystemAsset.ColorAssests.grey2.color
             sealLabel.isHidden = true
         } else {

@@ -31,16 +31,41 @@ public final class BuryTicketViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "캡슐 오픈일 설정"
-        label.font = DesignSystemFontFamily.Pretendard.bold.font(size: 20)
-        label.textColor = .black
+        let titleFont = DesignSystemFontFamily.Pretendard.bold.font(size: 20)
+        let openTimeFont = DesignSystemFontFamily.Pretendard.bold.font(size: 16)
+        let separatorSpacing: CGFloat = 12
+        let text = NSMutableAttributedString(
+            string: "함께 볼 날짜 설정",
+            attributes: [.font: titleFont, .foregroundColor: UIColor.black]
+        )
+        text.addAttribute(.kern, value: separatorSpacing, range: NSRange(location: text.length - 1, length: 1))
+        text.append(
+            NSAttributedString(
+                string: "·",
+                attributes: [
+                    .font: openTimeFont,
+                    .foregroundColor: UIColor.black,
+                    .kern: separatorSpacing
+                ]
+            )
+        )
+        text.append(
+            NSAttributedString(
+                string: "00시 오픈",
+                attributes: [
+                    .font: openTimeFont,
+                    .foregroundColor: DesignSystemAsset.ColorAssests.primaryDark.color
+                ]
+            )
+        )
+        label.attributedText = text
         label.numberOfLines = 0
         return label
     }()
 
     private let descriptionLabel: UILabel = {
         let label = UILabel()
-        let text = "한번 묻은 캡슐은 오픈일까지 다시 오픈,\n수정 할 수 없습니다."
+        let text = "한번 묻은 타임캡슐은 오픈일까지 다시 오픈,\n수정 할 수 없습니다."
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineHeightMultiple = 1.5
         label.attributedText = NSAttributedString(
@@ -218,6 +243,8 @@ extension BuryTicketViewController {
             .withUnretained(self)
             .subscribe(onNext: { (self, dates) in
                 self.currentCalendarDates = dates
+                let showsPastOrToday = dates.contains { $0.isInCurrentMonth && ($0.isPast || $0.isToday) }
+                self.calendarView.setPreviousMonthButtonEnabled(showsPastOrToday == false)
             })
             .disposed(by: disposeBag)
 
@@ -235,7 +262,8 @@ extension BuryTicketViewController {
                 cell.configure(
                     dateText: dateText,
                     isCurrentMonth: item.isInCurrentMonth,
-                    isToday: item.isToday
+                    isToday: item.isToday,
+                    isPast: item.isPast
                 )
 
                 if index > 30 {

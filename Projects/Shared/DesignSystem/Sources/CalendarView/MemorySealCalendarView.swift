@@ -98,12 +98,17 @@ final public class MemorySealCalendarView: UIView {
 extension MemorySealCalendarView {
     public func setTitleLabel(date: Date) {
         let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy년 MM월"
+        dateFormatter.dateFormat = "yyyy년 M월"
         dateFormatter.locale = Locale(identifier: "en_US")
         dateFormatter.timeZone = TimeZone(abbreviation: "UTC")
         
         let titleLabelText: String = dateFormatter.string(from: date)
         titleLabel.text = titleLabelText
+    }
+
+    public func setPreviousMonthButtonEnabled(_ isEnabled: Bool) {
+        previousMonthButton.isEnabled = isEnabled
+        previousMonthButton.alpha = isEnabled ? 1.0 : 0.3
     }
 }
 

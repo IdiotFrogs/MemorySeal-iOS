@@ -245,41 +245,20 @@ public final class AddMemberViewModel {
         input.didTapShareLink
             .withUnretained(self)
             .subscribe(onNext: { (self, _) in
-                Task { [weak self] in
-                    guard let self else { return }
+                let factory = InviteShareContentFactory(
+                    capsuleId: self.capsuleId,
+                    addMemberUseCase: self.addMemberUseCase,
+                    ticketDetailUseCase: self.ticketDetailUseCase
+                )
+                Task {
                     do {
-                        async let inviteCodeResult = self.addMemberUseCase.inviteToTimeCapsule(
-                            capsuleId: self.capsuleId
-                        )
-                        async let ticketDetailResult = self.ticketDetailUseCase.fetchDetail(
-                            capsuleId: self.capsuleId
-                        )
-                        let (code, ticketDetail) = try await (inviteCodeResult, ticketDetailResult)
-
-                        guard let link = LandingLinkBuilder.inviteLink(
-                            code: code,
-                            capsuleId: self.capsuleId
-                        ) else {
-                            await MainActor.run {
-                                errorToast.accept("참여 링크를 만들 수 없습니다")
-                            }
-                            return
-                        }
-
-                        let title = "\(ticketDetail.title)에서 초대가 왔어요!"
-                        let content = InviteShareContent(
-                            title: title,
-                            message: "\(title)\n\(link.absoluteString)",
-                            link: link,
-                            thumbnailUrl: ticketDetail.mainImageUrl.flatMap { URL(string: $0) }
-                        )
-
+                        let content = try await factory.make()
                         await MainActor.run {
                             inviteShare.accept(content)
                         }
                     } catch {
                         await MainActor.run {
-                            errorToast.accept("참여 링크를 가져올 수 없습니다")
+                            errorToast.accept((error as? InviteShareContentError ?? .fetchFailed).message)
                         }
                     }
                 }

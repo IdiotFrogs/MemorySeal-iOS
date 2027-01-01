@@ -18,6 +18,7 @@ import TicketDomain
 public final class TicketDetailViewController: UIViewController {
     private let rxViewDidLoad: PublishRelay<Void> = .init()
     private let didTapAddMemberButton: PublishRelay<Void> = .init()
+    private let didTapInviteButton: PublishRelay<Void> = .init()
     private let didTapManageButton: PublishRelay<Void> = .init()
     private let didTapBuryTicketButton: PublishRelay<Void> = .init()
     private let didTapWaterButton: PublishRelay<Void> = .init()
@@ -71,8 +72,28 @@ public final class TicketDetailViewController: UIViewController {
         return button
     }()
 
+    private let inviteButton: UIButton = {
+        let button = UIButton()
+        let iconSize = CGSize(width: 16, height: 16)
+        let icon = UIGraphicsImageRenderer(size: iconSize).image { _ in
+            DesignSystemAsset.ImageAssets.shareLinkIcon.image.draw(in: CGRect(origin: .zero, size: iconSize))
+        }
+        button.setImage(icon.withRenderingMode(.alwaysTemplate), for: .normal)
+        button.tintColor = .black
+        button.setTitle("친구 초대", for: .normal)
+        button.setTitleColor(.black, for: .normal)
+        button.titleLabel?.font = DesignSystemFontFamily.Pretendard.bold.font(size: 13)
+        button.backgroundColor = UIColor.white.withAlphaComponent(0.9)
+        button.layer.cornerRadius = 16
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 16)
+        button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 4, bottom: 0, right: -4)
+        button.isHidden = true
+        return button
+    }()
+
     private var backButtonWavyLayer: WavyStrokeLayer?
     private var menuButtonWavyLayer: WavyStrokeLayer?
+    private var inviteButtonWavyLayer: WavyStrokeLayer?
 
     private lazy var collectionView: UICollectionView = {
         let collectionView = UICollectionView(
@@ -148,6 +169,7 @@ public final class TicketDetailViewController: UIViewController {
         super.viewDidLayoutSubviews()
         syncWavyStrokeLayer(backButtonWavyLayer, to: backButton.bounds)
         syncWavyStrokeLayer(menuButtonWavyLayer, to: menuButton.bounds)
+        syncWavyStrokeLayer(inviteButtonWavyLayer, to: inviteButton.bounds)
     }
 
     private func setupFloatingButtonWavyLayers() {
@@ -166,6 +188,14 @@ public final class TicketDetailViewController: UIViewController {
             alignment: .outside
         )
         menuButtonWavyLayer?.setNeedsPathRefresh()
+
+        inviteButtonWavyLayer = inviteButton.addWavyStrokeLayer(
+            strokeColor: .black,
+            lineWidth: 2,
+            cornerRadius: 16,
+            alignment: .outside
+        )
+        inviteButtonWavyLayer?.setNeedsPathRefresh()
     }
 
     private func syncWavyStrokeLayer(_ layer: WavyStrokeLayer?, to bounds: CGRect) {
@@ -241,7 +271,8 @@ extension TicketDetailViewController {
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
         let group = NSCollectionLayoutGroup.vertical(layoutSize: itemSize, subitems: [item])
         let section = NSCollectionLayoutSection(group: group)
-        section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 28, trailing: 0)
+        let isBuried = ticketDetail?.timeCapsuleStatus == .buried
+        section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: isBuried ? 28 : 0, trailing: 0)
         return section
     }
 
@@ -305,6 +336,7 @@ extension TicketDetailViewController {
         let input = TicketDetailViewModel.Input(
             rxViewDidLoad: rxViewDidLoad,
             didTapAddMemberButton: didTapAddMemberButton,
+            didTapInviteButton: didTapInviteButton,
             didTapManageButton: didTapManageButton,
             didTapSeeMessagesButton: didTapSeeMessagesButton,
             didTapBuryTicketButton: didTapBuryTicketButton,
@@ -316,6 +348,7 @@ extension TicketDetailViewController {
         output.ticketDetail
             .drive(with: self, onNext: { (self, detail) in
                 self.ticketDetail = detail
+                self.inviteButton.isHidden = self.viewState.isOpened || detail == nil
                 self.collectionView.reloadData()
             })
             .disposed(by: disposeBag)
@@ -323,6 +356,7 @@ extension TicketDetailViewController {
         output.viewState
             .drive(with: self, onNext: { (self, state) in
                 self.viewState = state
+                self.inviteButton.isHidden = state.isOpened || self.ticketDetail == nil
                 self.collectionView.reloadData()
             })
             .disposed(by: disposeBag)
@@ -338,6 +372,12 @@ extension TicketDetailViewController {
             .drive(with: self, onNext: { (self, count) in
                 self.memberCount = count
                 self.collectionView.reloadData()
+            })
+            .disposed(by: disposeBag)
+
+        output.inviteShare
+            .emit(with: self, onNext: { (self, content) in
+                self.presentInviteShareSheet(with: content, sourceView: self.inviteButton)
             })
             .disposed(by: disposeBag)
 
@@ -359,6 +399,10 @@ extension TicketDetailViewController {
         menuButton.rx.tap
             .bind(to: didTapManageButton)
             .disposed(by: disposeBag)
+
+        inviteButton.rx.tap
+            .bind(to: didTapInviteButton)
+            .disposed(by: disposeBag)
     }
 }
 
@@ -373,6 +417,7 @@ extension TicketDetailViewController {
         view.addSubview(collectionView)
         view.addSubview(backButton)
         view.addSubview(menuButton)
+        view.addSubview(inviteButton)
     }
 
     private func setLayout() {
@@ -390,6 +435,12 @@ extension TicketDetailViewController {
             $0.top.equalTo(view.safeAreaLayoutGuide.snp.top)
             $0.trailing.equalToSuperview().inset(20)
             $0.width.height.equalTo(32)
+        }
+
+        inviteButton.snp.makeConstraints {
+            $0.top.equalTo(menuButton)
+            $0.trailing.equalTo(menuButton.snp.leading).offset(-12)
+            $0.height.equalTo(32)
         }
     }
 }
